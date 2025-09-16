@@ -1,0 +1,318 @@
+/* ===== Base stile Business Central ===== */
+/* Tutti gli elementi calcolano la larghezza includendo bordo/padding */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --font-ui: "Segoe UI", "Segoe UI Web (West European)", "Segoe UI", -apple-system,
+             BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  --text-color: #323130;           /* rgb(50,49,48) */
+  --border: #e1dfdd;               /* neutro BC */
+  --link: #2563eb;                 /* blu accessibile */
+  --shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+
+html, body, #root { height: 100%; }
+#root { max-width: none; margin: 0; padding: 0; }
+
+body {
+  /* Stesso stack del BC (body-102) */
+  color: var(--text-color);
+  background: #f3f4f6;            /* pagina chiara (il BC spesso rende il body trasparente; qui usiamo un fondo soft) */
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+/* Titoli leggermente marcati (in linea con BC) */
+h1, h2, h3 { font-weight: 600; letter-spacing: .2px; }
+
+/* ===== Sign-in (già pronto) ===== */
+.signin-main {
+  min-height: calc(100dvh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+}
+@media (max-height: 600px) {
+  .signin-main { align-items: flex-start; padding-top: 24px; }
+}
+
+/* ===== Login applicativo (Azienda + ID Operatore) ===== */
+.login-shell {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;          /* centro verticale */
+  justify-content: center;      /* centro orizzontale */
+  padding: clamp(12px, 3vw, 24px);
+}
+
+/* Card: largura e padding responsivi */
+.login-card {
+  width: min(520px, 94vw);              /* reduz um pouco p/ 430px caber folgado */
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.login-panel { padding: clamp(12px, 4vw, 16px); }  /* padding adapta no mobile */
+
+
+/* Barra scura interna (mini-header) stile BC */
+/* --- Reuso: o header compacto da Home usa o MESMO estilo do miniheader do login --- */
+.login-miniheader, .bc-topbar {
+  height: 44px;
+  background: #111827;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+/* Card que envolve o header na Home (igual ao card do Login) */
+.home-header-card {
+  width: min(560px, 94vw);        /* mesma largura do login-card para ficar idêntico */
+  margin: 12px auto 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;               /* para o raio ficar perfeito no header */
+}
+
+/* Container principal da Home com largura limitada (como no Login) */
+.home-main {
+  flex: 1;
+  width: min(560px, 94vw);        /* reduz de 840px → mesma largura do login */
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+/* Linha pequena de contexto (Azienda / Operatore) */
+.home-context {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+}
+
+
+/* Contenuto del card */
+.login-panel {
+  padding: 16px;
+  background: #fff;
+}
+
+.login-title {
+  margin: 4px 0 10px 0;
+  font-size: 22px;              /* BC usa titoli sobri */
+  font-weight: 600;
+}
+.login-desc {
+  margin: 0 0 12px 0;
+  color: #4b5563;
+}
+
+/* Form */
+.login-form { display: grid; gap: 12px; }
+.login-label { display: grid; gap: 6px; }
+.login-label > span { color: #374151; }
+
+/* Inputs/select coerenti con BC (Fluent) */
+.login-input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 40px;
+  padding: 8px 10px;
+  background-color: #fff;
+  border: 1px solid #C8C6C4;   /* neutro Fluent */
+  border-radius: 4px;           /* raggio tipico Fluent */
+  outline: none;
+}
+.login-input:hover { border-color: #A19F9D; }            /* hover neutro */
+.login-input:focus {
+  border-color: #0078D4;                                 /* Office blue */
+  box-shadow: 0 0 0 2px rgba(0,120,212,.20);             /* focus ring */
+}
+
+
+/* Azioni */
+.login-actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.btn {
+  height: 40px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid #d1d5db; background: #fff; font-weight: 600;
+}
+.btn.primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+.btn.primary:hover { filter: brightness(0.96); }
+.btn.ghost:hover { background: #f3f4f6; }
+
+/* ===== Header stile BC (riutilizzabile) ===== */
+.bc-topbar {
+  height: 56px;
+  background: #111827;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.3);
+}
+
+/* ===== Layout Home ===== */
+.home-shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.home-main {
+  flex: 1;
+  max-width: 840px;                 /* contenitore centrato e leggibile anche su tablet */
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+/* Riga piccola con contesto (Azienda / Operatore) */
+.home-context {
+  display: flex;
+  gap: clamp(16px, 5vw, 48px);
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+/* Titolo grande al centro, come nel prototipo */
+.home-title {
+  text-align: center;
+  font-size: clamp(28px, 6vw, 44px);
+  margin: 8px 0 24px 0;
+}
+
+/* Colonna dei "cubetti" (pulsanti larghi) */
+.home-tiles {
+  display: grid;
+  gap: clamp(12px, 2.8vw, 20px);
+  grid-template-columns: 1fr;
+}
+
+/* Pulsante tile abilitato (verde/teal) */
+.btn-tile {
+  height: clamp(56px, 8.5vh, 88px);
+  padding: 0 16px;
+  border: none;
+  border-radius: 18px;
+  font-size: clamp(18px, 4.8vw, 28px);
+  font-weight: 700;
+  color: #fff;
+  background: #0f8a8a;             /* teal principale */
+  cursor: pointer;
+  transition: transform .05s ease, background-color .12s ease, opacity .12s ease;
+}
+.btn-tile:hover:not(:disabled) { background: #0aa0a0; }   /* hover più chiaro */
+.btn-tile:active:not(:disabled) { transform: translateY(1px); }
+
+/* Stato disabilitato (colore diverso e cursore bloccato) */
+.btn-tile:disabled {
+  background: #93c5c6;             /* teal desaturato */
+  color: rgba(255,255,255,.85);
+  cursor: not-allowed;
+  opacity: .9;
+}
+
+/* Footer con pulsante Annulla allineato a destra */
+.home-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(16px, 5vh, 40px);
+}
+
+/* Botão "outline" no padrão Business Central / Fluent */
+.btn-outline {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid #C8C6C4;          /* neutro Fluent */
+  background: #ffffff;
+  color: #323130;
+  border-radius: 2px;              
+  cursor: pointer;
+  font-weight: 600;
+  margin: 3.5px;
+  min-width: 84px;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  border: 1px solid;
+}
+.btn-outline:hover {
+  background: #FAF9F8;                /* hover claro */
+  border-color: #A19F9D;
+}
+.btn-outline:active {
+  background: #EDEBE9;                /* press/touch */
+  border-color: #8A8886;
+}
+.btn-outline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,120,212,.20); /* focus ring Office */
+  border-color: #0078D4;
+}
+.btn-outline:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* Cores dos tiles */
+:root {
+  --tile: #0f8a8a;     /* normal */
+  --tile-hover: #0aa0a0;
+  --tile-active: #087575;
+}
+
+/* Tile habilitado */
+.btn-tile {
+  height: clamp(56px, 8.5vh, 88px);
+  padding: 0 16px;
+  border: none;
+  border-radius: 18px;
+  font-size: clamp(18px, 4.8vw, 28px);
+  font-weight: 700;
+  color: #fff;
+  background: var(--tile);
+  cursor: pointer;
+  transition: background-color .12s ease, transform .05s ease, opacity .12s ease;
+}
+
+/* Hover para mouse/pointer fino */
+@media (hover: hover) and (pointer: fine) {
+  .btn-tile:hover:not(:disabled) { background: var(--tile-hover); }
+}
+
+/* Feedback em touch: mudar cor quando pressionado */
+@media (hover: none) {
+  .btn-tile:active:not(:disabled) { background: var(--tile-active); }
+}
+
+/* Acessibilidade: teclado */
+.btn-tile:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,120,212,.22);
+}
+
+/* Desabilitado */
+.btn-tile:disabled {
+  background: #93c5c6;
+  color: rgba(255,255,255,.85);
+  cursor: not-allowed;
+  opacity: .9;
+}
+
+
+/* Responsività verticale: su schermi molto bassi riduce margini */
+@media (max-height: 640px) {
+  .home-title { margin-top: 4px; margin-bottom: 12px; }
+  .home-footer { margin-top: 16px; }
+}
