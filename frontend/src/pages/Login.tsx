@@ -56,16 +56,28 @@ export default function Login() {
       {/* Card bianco stile BC */}
       <div className="login-card">
         {/* Mini-header scuro interno */}
-        <div className="login-miniheader">
-          <img
-            src={logo}
-            alt="Logo aziendale"
-            width={28}
-            height={30}
-            style={{ display: "block", objectFit: "contain", borderRadius: 4 }}
-          />
-          <strong>Dynamics 365 Business Central</strong>
-        </div>
+     {/* Header stile BC */}
+      <header
+        style={{
+          height: 56,
+          background: "#111827",
+          color: "#fff",
+          display: "flex",
+          alignItems: "center",
+          padding: "0 16px",
+          boxShadow: "0 1px 0 rgba(0,0,0,.3)",
+          gap: 10,
+        }}
+      >
+        <img
+          src={logo}
+          alt="Logo aziendale"
+          width={37}
+          height={40}
+          style={{ display: "block", objectFit: "contain", borderRadius: 6 }}
+        />
+        <strong style={{ letterSpacing: 0.2 }}>Dynamics 365 Business Central</strong>
+      </header>
 
         {/* Corpo del card */}
         <div className="login-panel">

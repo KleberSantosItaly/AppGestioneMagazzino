@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Protected from "../components/Protected";
 import Home from "../pages/Home";
 import SignIn from "../pages/SignIn";
-import AuthCallback from "../AuthCallback";
+//import AuthCallback from "../AuthCallback";
 import SpedizioniList from "../pages/SpedizioniList";
 import SpedizioniScan from "../pages/SpedizioniScan";
 
@@ -12,8 +12,7 @@ export default function AppRoutes() {
     <Routes>
       {/* pubblico */}
       <Route path="/signin" element={<SignIn />} />
-      <Route path="/auth/callback" element={<AuthCallback />} />
-
+     
       {/* protette */}
       <Route
         path="/"
