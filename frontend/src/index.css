@@ -316,3 +316,250 @@ h1, h2, h3 { font-weight: 600; letter-spacing: .2px; }
   .home-title { margin-top: 4px; margin-bottom: 12px; }
   .home-footer { margin-top: 16px; }
 }
+
+/* ===== Grid stile Business Central ===== */
+
+/* Contenitore della tabella (segue il card già usato) */
+.bc-grid {
+  border: 1px solid #EDEBE9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* Tabella base */
+.bc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;                 /* font size BC */
+  color: #323130;                  /* testo neutro Fluent */
+}
+
+/* Intestazioni */
+.bc-table thead th {
+  background: #F3F2F1;            /* grigio header BC */
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #EDEBE9;
+  white-space: nowrap;
+}
+
+/* Celle */
+.bc-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #EDEBE9;
+  vertical-align: middle;
+}
+
+/* Riga alternata leggera (come lista BC) */
+.bc-table tbody tr:nth-child(even) td { background: #FAF9F8; }
+
+/* Hover riga */
+@media (hover: hover) and (pointer: fine) {
+  .bc-table tbody tr:hover td { background: #F3F2F1; }
+}
+
+/* Riga selezionata (feedback visivo) */
+.bc-row--selected td { background: #EFF6FC; } /* azzurrino leggero */
+
+/* Colonna azioni/selezione allineata a destra */
+.bc-col-right { text-align: right; }
+
+/* Checkbox stile BC (dimensione comoda al tocco) */
+.bc-check {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Badge/pill di stato come nel BC */
+.bc-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.bc-pill--released { background: #DFF6DD; color: #0B6A0B; } /* verde */
+.bc-pill--open     { background: #EDEBE9; color: #323130; } /* grigio */
+
+/* Link documento stile BC (nero/bold con underline sottile al hover) */
+.bc-doclink {
+  font-weight: 700;
+  text-decoration: none;
+  color: #201F1E;
+}
+.bc-doclink:hover { text-decoration: underline; }
+
+/* Barra strumenti sopra la grid */
+.bc-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-bottom: 1px solid #EDEBE9;
+  background: #fff;
+}
+
+/* Input di ricerca come BC */
+.bc-input {
+  height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #C8C6C4;
+  border-radius: 4px;
+  background: #fff;
+}
+.bc-input:focus-visible {
+  outline: none;
+  border-color: #0078D4;
+  box-shadow: 0 0 0 2px rgba(0,120,212,.20);
+}
+
+
+.login-shell--top {
+  min-height: 100dvh;              /* corrige iOS toolbars */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;         /* ⬅️ top, não centralizado */
+  padding-top: clamp(16px, 6vh, 48px);
+}
+
+
+.bc-toolbar--sticky {
+  position: sticky;
+  top: 56px;                       /* mesma altura do header do card */
+  z-index: 5;
+  background: #fff;
+}
+
+/* ----- Grid: corpo rolável + header sticky ----- */
+.bc-grid {
+  border: 1px solid #EDEBE9;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;                 /* mantém cantos do card */
+}
+
+/* contêiner que REALMENTE rola */
+.bc-grid-body {
+  max-height: 50vh;                 /* altura padrão em telas menores */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;/* inércia no iOS */
+}
+
+/* em telas mais altas, podemos abrir um pouco mais */
+@media (min-height: 760px) {
+  .bc-grid-body { max-height: 60vh; }
+}
+
+.bc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  color: #323130;
+}
+
+/* header “grudado” ao topo do contêiner rolável */
+.bc-table thead th {
+  position: sticky;
+  top: 0;                           /* cola no topo do .bc-grid-body */
+  z-index: 2;
+  background: #F3F2F1;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #EDEBE9;
+  white-space: nowrap;
+}
+
+
+.bc-table tbody td { padding: 10px 12px; border-bottom: 1px solid #EDEBE9; vertical-align: middle; }
+.bc-table tbody tr:nth-child(even) td { background: #FAF9F8; }
+@media (hover: hover) and (pointer: fine) {
+  .bc-table tbody tr:hover td { background: #F3F2F1; }
+}
+.bc-row--selected td { background: #EFF6FC; }
+.bc-col-right { text-align: center; }
+.bc-check { width: 18px; height: 18px; cursor: pointer; }
+
+@media (min-width: 640px) {
+  .home-context {
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-top: 8px;    
+    margin-bottom: 10px;  
+  }
+}
+
+
+.bc-col-select {
+  width: 64px;            
+  text-align: center;      
+  padding-left: 8px !important;
+  padding-right: 12px !important;
+}
+
+
+.bc-check {
+  width: 18px;
+  height: 18px;
+  text-align: center;  
+  margin: 0;            
+  vertical-align: middle;
+}
+
+
+.bc-table th.bc-col-select,
+.bc-table td.bc-col-select {
+  width: 64px;
+  padding-left: 8px !important;
+  padding-right: 12px !important;
+  text-align: right;
+
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+
+.bc-table .bc-col-select .bc-check {
+  margin: 0;
+  vertical-align: middle;
+}
+
+/* (opcional) se ainda parecer 1px abaixo no header por causa do sticky/borda,
+   descomente a linha abaixo para compensar visualmente. */
+/* .bc-table thead th.bc-col-select .bc-check { transform: translateY(-1px); } */
+
+/* Coluna de “Stato”: centraliza header e valor (pill) */
+.bc-col-status {
+  text-align: center;
+}
+
+
+.bc-col-status .bc-pill {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bc-table thead th,
+.bc-table tbody td {
+  vertical-align: middle;
+}
+
+/* Bottoni base stile BC */
+.bc-btn { font-family: "Segoe UI","Segoe WP",Segoe,device-segoe,Tahoma,Helvetica,Arial,sans-serif; }
+.bc-btn-primary { font-family: "Segoe UI","Segoe WP",Segoe,device-segoe,Tahoma,Helvetica,Arial,sans-serif; }
+
+/* Mini-header già esistente nelle altre schermate */
+.login-miniheader {
+  display: flex; justify-content: space-between;
+  background: #fff; border-bottom: 1px solid #e5e7eb;
+  padding: 10px 16px; font-size: 14px;
+}

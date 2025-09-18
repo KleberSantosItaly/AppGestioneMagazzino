@@ -20,17 +20,32 @@ export default function Home() {
     <div className="home-shell">
       {/* Header da Home IGUAL ao miniheader do Login, dentro de um card */}
       <div className="home-header-card">
-        <div className="login-miniheader">
-          <img
-            src={logo}
-            alt="Logo aziendale"
-            width={28}
-            height={30}
-            style={{ display: "block", objectFit: "contain", borderRadius: 4 }}
-          />
-          <strong>Dynamics 365 Business Central</strong>
-        </div>
-      </div>
+        <div className="login-card"style={{ width: "min(720px, 96vw)", overflow: "hidden" }}>     
+              <header
+                style={{
+                  height: 56,
+                  background: "#111827",
+                  color: "#fff",
+                  display: "flex",
+                  alignItems: "center",
+                  padding: "0 16px",
+                  boxShadow: "0 1px 0 rgba(0,0,0,.3)",
+                  gap: 10,
+                }}
+              >
+                <img
+                  src={logo}
+                  alt="Logo aziendale"
+                  width={37}
+                  height={40}
+                  style={{ display: "block", objectFit: "contain", borderRadius: 6 }}
+                />
+                <strong style={{ letterSpacing: 0.2 }}>
+                  Dynamics 365 Business Central
+                </strong>
+              </header>
+          </div>
+       </div>
 
       <main className="home-main">
         {/* Info pequena: Azienda / Operatore */}
