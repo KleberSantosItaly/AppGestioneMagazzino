@@ -8,6 +8,7 @@ import SignIn from "./pages/SignIn";
 import Login from "./pages/Login";
 import Home from "./pages/Home";
 import SpedizioniList from "./pages/SpedizioniList";
+import SpedizioniScan from "./pages/SpedizioniScan"; // <-- IMPORTA O SCAN
 import CarichiList from "./pages/CarichiList";
 import "./index.css";
 
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
   // Aree protette (richiedono sessione applicativa)
   { path: "/home", element: <Home /> },
   { path: "/spedizioni", element: <SpedizioniList /> },
+  { path: "/spedizioni/scan", element: <SpedizioniScan /> }, // <-- NOVA ROTA
   { path: "/carichi", element: <CarichiList /> },
 ]);
 

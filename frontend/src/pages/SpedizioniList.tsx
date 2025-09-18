@@ -212,14 +212,23 @@ export default function SpedizioniList() {
             Selezionati: <b>{[...selected].length}</b>
           </div>
           {/* Placeholder: azione prossima schermata (scanner) */}
-          <button
-            className="btn-tile"
-            style={{ height: 40, borderRadius: 8, padding: "0 14px", fontSize: 16 }}
-            disabled={[...selected].length === 0}
-            onClick={() => alert(`Prosegui con: ${[...selected].join(", ")}`)}
-          >
-            Continua
-          </button>
+            <button
+              className="btn-tile"
+              style={{ height: 40, borderRadius: 8, padding: "0 14px", fontSize: 16 }}
+              disabled={[...selected].length === 0}
+              onClick={() =>
+                nav("/spedizioni/scan", {
+                  state: {
+                    selectedNos: [...selected],          // Array com os Nrs selecionados
+                    azienda: session.azienda,
+                    idOperatore: session.idOperatore,
+                  },
+                })
+              }
+            >
+              Continua
+            </button>
+
         </div>
       </div>
     </div>
