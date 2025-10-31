@@ -1,10 +1,11 @@
 // src/state/session.ts
-// Gestione della "sessione applicativa" (azienda + idOperatore) usando sessionStorage.
-// Non riguarda l'autenticazione Microsoft (MSAL), ma l'identità operativa del magazzino.
+// Gestione della "sessione applicativa" usando sessionStorage.
 
 export type SessionData = {
-  azienda?: string;      // nome visibile (es.: "CRONUS IT")
-  idOperatore?: string;  // badge / ID operatore
+  azienda?: string;              // Nome da empresa (ex: "CRONUS IT")
+  userName?: string;             // Username BC (ex: "KLEBER.SANTOS")
+  userEmail?: string;            // Email Microsoft (para referência)
+  allowedLocations?: string[];   // Locations permitidas
 };
 
 const KEY = "agm.session";
@@ -30,4 +31,10 @@ export function saveSession(partial: Partial<SessionData>) {
 // Cancella completamente la sessione applicativa
 export function clearSession() {
   sessionStorage.removeItem(KEY);
+}
+
+// Verifica se a sessão está completa
+export function isSessionComplete(): boolean {
+  const s = loadSession();
+  return Boolean(s.azienda && s.userName && s.userEmail);
 }

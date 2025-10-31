@@ -88,6 +88,17 @@ h1, h2, h3 { font-weight: 600; letter-spacing: .2px; }
   overflow: hidden;               /* para o raio ficar perfeito no header */
 }
 
+/* Card que envolve o header nas páginas internas (igual ao da Home) */
+.page-header-card {
+  width: min(560px, 94vw);        /* mesma largura do home-header-card */
+  margin: 12px auto 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;               /* para o raio ficar perfeito no header */
+}
+
 /* Container principal da Home com largura limitada (como no Login) */
 .home-main {
   flex: 1;
@@ -562,4 +573,517 @@ h1, h2, h3 { font-weight: 600; letter-spacing: .2px; }
   display: flex; justify-content: space-between;
   background: #fff; border-bottom: 1px solid #e5e7eb;
   padding: 10px 16px; font-size: 14px;
+}
+
+/* ===== Estilos para CarichiList ===== */
+
+/* Container da página */
+.page-container {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f4f6;
+}
+
+/* Header Business Central */
+.bc-header {
+  height: 56px;
+  background: #111827;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.3);
+}
+
+.bc-logo {
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+  width: 37px;
+  height: 40px;
+}
+
+.bc-title {
+  letter-spacing: 0.2px;
+  font-size: 14px;
+}
+
+/* Info contexto (Azienda / Operatore) - MESMA PROPORÇÃO DA HOME */
+.page-context {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  width: min(560px, 94vw);        /* ⬅️ IGUAL à home-main */
+  margin: 12px auto 8px;
+  padding: 0 clamp(12px, 3vw, 24px);
+}
+
+/* Título da página */
+.page-title {
+  text-align: center;
+  font-size: clamp(28px, 6vw, 44px);
+  margin: 8px 0 24px 0;
+  font-weight: 600;
+}
+
+/* Container da lista - MESMA PROPORÇÃO DA HOME */
+.list-container {
+  flex: 1;
+  width: min(560px, 94vw);        /* ⬅️ IGUAL à home-main */
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 24px) clamp(12px, 3vw, 24px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mensagens de loading/erro/vazio */
+.loading-message,
+.error-message,
+.empty-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #4b5563;
+}
+
+.error-message {
+  color: #dc2626;
+}
+
+/* Spinner de loading */
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 16px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #0f8a8a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Tabela de recebimentos */
+.receipts-table {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e1dfdd;
+  border-radius: 8px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.receipts-table thead {
+  background: #F3F2F1;
+}
+
+.receipts-table thead th {
+  padding: 12px 16px;           /* ⬅️ MESMO padding do td */
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: #323130;
+  border-bottom: 1px solid #EDEBE9;
+}
+
+.receipts-table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: #323130;
+  border-bottom: 1px solid #EDEBE9;
+}
+
+.receipts-table tbody td {
+  padding: 12px 16px;           /* ⬅️ IGUAL ao th agora */
+  border-bottom: 1px solid #EDEBE9;
+  font-size: 14px;
+  color: #323130;
+}
+
+
+.receipts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Linha selecionada */
+.receipts-table tbody tr.row-selected td {
+  background: #E0F2F1;  /* Verde água claro */
+}
+
+/* Hover na linha */
+@media (hover: hover) and (pointer: fine) {
+  .receipts-table tbody tr:hover td {
+    background: #F3F2F1;
+  }
+  .receipts-table tbody tr.row-selected:hover td {
+    background: #B2DFDB;
+  }
+}
+
+/* Checkbox customizado */
+.receipt-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #0f8a8a;
+}
+
+/* Botões de ação */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.btn-large {
+  height: 48px;
+  min-width: 140px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex: 1;
+  max-width: 200px;
+}
+
+.btn-primary {
+  background: #0f8a8a;
+  color: #fff;
+  border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0aa0a0;
+}
+
+.btn-primary:active:not(:disabled) {
+  background: #087575;
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  background: #93c5c6;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  .page-context {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-large {
+    max-width: none;
+  }
+  
+  .receipts-table thead th,
+  .receipts-table tbody td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+/* ===== Estilos para CarichiScan (Detalhes do Recebimento) ===== */
+
+/* Informações do recebimento */
+.receipt-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.receipt-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.receipt-info-row:last-child {
+  border-bottom: none;
+}
+
+.receipt-info-label {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.receipt-info-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #323130;
+  text-align: right;
+}
+
+/* Campo de quantidade grande e editável */
+.quantity-input {
+  width: 100%;
+  max-width: 300px;
+  height: 80px;
+  font-size: 48px;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid #e1dfdd;
+  border-radius: 8px;
+  background: #fff;
+  color: #323130;
+  padding: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quantity-input:focus {
+  border-color: #0078D4;
+  box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+}
+
+.quantity-input:hover {
+  border-color: #A19F9D;
+}
+
+/* Remove setas do input number */
+.quantity-input::-webkit-inner-spin-button,
+.quantity-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.quantity-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 640px) {
+  .quantity-input {
+    max-width: 100%;
+    height: 70px;
+    font-size: 40px;
+  }
+  
+  .receipt-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .receipt-info-value {
+    text-align: left;
+  }
+}
+
+/* ===== Modal de confirmação ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);  /* ⬅️ Escureceu um pouco mais */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;  /* ⬅️ Z-index bem alto */
+  padding: 20px;
+  backdrop-filter: blur(2px);  /* ⬅️ Efeito de desfoque no fundo */
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);  /* ⬅️ Sombra mais forte */
+  position: relative;  /* ⬅️ Garante posicionamento */
+  z-index: 10000;  /* ⬅️ Z-index ainda maior */
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #323130;
+  text-align: center;
+}
+
+.modal-message {
+  font-size: 16px;
+  color: #605e5c;
+  margin: 0 0 24px 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ===== Estilos para CarichiItemsScan (Scan de Itens) ===== */
+
+/* Campo de scan grande e responsivo */
+.scan-input {
+  width: 100%;
+  max-width: 400px;
+  height: 70px;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  border: 3px solid #e1dfdd;
+  border-radius: 8px;
+  background: #fff;
+  color: #323130;
+  padding: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scan-input:focus {
+  border-color: #0078D4;
+  box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+}
+
+.scan-input::placeholder {
+  color: #a19f9d;
+  font-size: 20px;
+}
+
+/* Barra de progresso */
+.progress-container {
+  margin: 24px 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 24px;
+  background: #f3f2f1;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #edebe9;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f8a8a 0%, #0aa0a0 100%);
+  transition: width 0.4s ease;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.progress-label {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #323130;
+  margin-top: 12px;
+}
+
+/* ===== Estilos para CarichiSuccess (Confirmação) ===== */
+
+.success-container,
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  min-height: 50vh;
+}
+
+.success-icon,
+.error-icon {
+  font-size: 80px;
+  margin-bottom: 24px;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.success-title,
+.error-title {
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #323130;
+}
+
+.success-message {
+  font-size: 18px;
+  color: #605e5c;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.error-message {
+  font-size: 16px;
+  color: #d13438;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 16px;
+  font-weight: 600;
+}
+
+.error-hint {
+  font-size: 14px;
+  color: #605e5c;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 640px) {
+  .scan-input {
+    max-width: 100%;
+    height: 60px;
+    font-size: 24px;
+  }
+  
+  .scan-input::placeholder {
+    font-size: 18px;
+  }
+  
+  .success-icon,
+  .error-icon {
+    font-size: 64px;
+  }
+}
+
+/* Animação do spinner (caso não exista) */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }

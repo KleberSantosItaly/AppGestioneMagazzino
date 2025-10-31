@@ -1,30 +1,95 @@
-// Pagina di sign-in allineata al prototipo:
-// - Barra superiore "Dynamics 365 Business Central" con il logo aziendale
-// - Card Microsoft perfettamente centrata nell'area visibile (sotto l'header)
-// - Comportamento responsivo (mobile/desktop)
+// Pagina di sign-in allineata ao prototipo
 
-import { useEffect } from "react";
-import { isSignedIn, loginPopupMs } from "../auth/msal";
+import { useEffect, useState } from "react";
+import { isSignedIn, loginRedirectMs, msalApp, handleAuthRedirect } from "../auth/msal";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo-azienda.png"; // 37x40 salvato in src/assets/
+import logo from "../assets/logo-azienda.png";
 
 export default function SignIn() {
   const nav = useNavigate();
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
-  // Se l’utente è già autenticato AAD → vai direttamente alla selezione azienda/operatore
+  // Aguarda inicialização do MSAL antes de verificar sessão
   useEffect(() => {
-    if (isSignedIn()) nav("/login", { replace: true });
+    (async () => {
+      try {
+        await msalApp.initialize();
+        
+        // IMPORTANTE: Processa redirect PRIMEIRO
+        console.log("🔄 [SignIn] Verificando redirect...");
+        const redirectAccount = await handleAuthRedirect();
+        
+        if (redirectAccount) {
+          console.log("✅ [SignIn] Redirect processado, indo para loading-user");
+          nav("/loading-user", { replace: true });
+          return;
+        }
+        
+        // Se não há redirect, verifica se já está logado
+        if (isSignedIn()) {
+          console.log("✅ [SignIn] Usuário já autenticado, redirecionando...");
+          nav("/loading-user", { replace: true });
+        } else {
+          setIsLoading(false);
+        }
+      } catch (error) {
+        console.error("❌ [SignIn] Erro na inicialização:", error);
+        setIsLoading(false);
+      }
+    })();
   }, [nav]);
 
-  // Apre la finestra UFFICIALE Microsoft (popup MSAL)
+  // Apre o login via REDIRECT (não popup)
   const onSignIn = async () => {
     try {
-      await loginPopupMs();
-      nav("/login", { replace: true });
+      console.log("🔐 [SignIn] Iniciando login redirect...");
+      setIsRedirecting(true);
+      
+      // Vai redirecionar para Microsoft - a página vai recarregar
+      await loginRedirectMs();
+      
+      // Nunca chega aqui (redirect recarrega a página)
     } catch (e: any) {
-      alert(`Errore nell’accesso: ${e?.message || e}`);
+      console.error("❌ [SignIn] Erro no login:", e);
+      setIsRedirecting(false);
+      alert(`Errore nell'accesso: ${e?.message || e}`);
     }
   };
+
+  // Mostra loading enquanto inicializa ou redireciona
+  if (isLoading || isRedirecting) {
+    return (
+      <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", background: "#f3f4f6" }}>
+        <header
+          style={{
+            height: 56,
+            background: "#111827",
+            color: "#fff",
+            display: "flex",
+            alignItems: "center",
+            padding: "0 16px",
+            boxShadow: "0 1px 0 rgba(0,0,0,.3)",
+            gap: 10,
+          }}
+        >
+          <img
+            src={logo}
+            alt="Logo aziendale"
+            width={37}
+            height={40}
+            style={{ display: "block", objectFit: "contain", borderRadius: 6 }}
+          />
+          <strong style={{ letterSpacing: 0.2 }}>Dynamics 365 Business Central</strong>
+        </header>
+        <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <p style={{ color: "#6b7280" }}>
+            {isRedirecting ? "Reindirizzamento a Microsoft..." : "Caricamento..."}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column", background: "#f3f4f6" }}>
@@ -51,12 +116,12 @@ export default function SignIn() {
         <strong style={{ letterSpacing: 0.2 }}>Dynamics 365 Business Central</strong>
       </header>
 
-      {/* Area contenuto: centrata con Flexbox, altezza = viewport - header */}
+      {/* Area contenuto: centrata com Flexbox */}
       <main className="signin-main">
         {/* Card Microsoft */}
         <div
           style={{
-            width: "min(420px, 92vw)", // responsivo: max 420px, altrimenti 92% viewport
+            width: "min(420px, 92vw)",
             background: "#fff",
             border: "1px solid #e5e7eb",
             borderRadius: 12,

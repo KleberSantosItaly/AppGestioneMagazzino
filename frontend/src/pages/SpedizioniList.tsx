@@ -1,200 +1,149 @@
-// Lista Spedizioni con grid stile Business Central + colonna finale di selezione (checkbox)
-// Note:
-// - Selezione multipla (Set dei documenti selezionati)
-// - Header checkbox "seleziona tutto" con stato indeterminate
+// src/pages/SpedizioniList.tsx - CORRIGIDO PARA FICAR EXATAMENTE IGUAL
 
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { fetchWarehouseShipments,type WhShipmentHeader,} from "../api-bc";
 import { loadSession } from "../state/session";
+import { getShipments, type WarehouseShipment } from "../api/soap";
 import logo from "../assets/logo-azienda.png";
-
+import "../App.css";
 
 export default function SpedizioniList() {
   const nav = useNavigate();
   const session = useMemo(() => loadSession(), []);
-
-  const [rows, setRows] = useState<WhShipmentHeader[]>([]);
+  
+  const [shipments, setShipments] = useState<WarehouseShipment[]>([]);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-
-  // Checkbox header (indeterminate)
-  const masterRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    (async () => {
+    async function loadShipments() {
       try {
+        console.log("📦 [SpedizioniList] Carregando expedições...");
         setLoading(true);
-        const data = await fetchWarehouseShipments();
-        setRows(data);
-      } catch (e: any) {
-        setError(e?.message || "Errore inatteso");
+        setError(null);
+
+        if (!session.userName || !session.azienda) {
+          throw new Error("Sessione non valida");
+        }
+
+        const result = await getShipments(session.userName, session.azienda);
+        
+        console.log(`✅ [SpedizioniList] ${result.length} expedições carregadas`);
+        setShipments(result);
+      } catch (err: any) {
+        console.error("❌ [SpedizioniList] Erro ao carregar expedições:", err);
+        setError(err.message || "Errore nel caricamento dei dati");
       } finally {
         setLoading(false);
       }
-    })();
-  }, []);
-
-  // Filtriamo per ricerca (Nr. documento). Il filtro per operatore non si applica
-  // perché l'OData corrente non espone Assigned_User_ID.
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return rows.filter(r => (q ? r.no.toLowerCase().includes(q) : true));
-  }, [rows, query]);
-
-  // Aggiorna stato "indeterminate" del checkbox master
-  useEffect(() => {
-    const total = visible.length;
-    const selCount = visible.filter(r => selected.has(r.no)).length;
-    if (masterRef.current) {
-      masterRef.current.indeterminate = selCount > 0 && selCount < total;
-      masterRef.current.checked = total > 0 && selCount === total;
     }
-  }, [visible, selected]);
 
-  // Toggle singola riga
-  function toggleRow(docNo: string) {
-    setSelected(prev => {
+    loadShipments();
+  }, [session.userName, session.azienda]);
+
+  // Toggle de seleção individual
+  const toggleSelect = (no: string) => {
+    setSelectedIds(prev => {
       const next = new Set(prev);
-      if (next.has(docNo)) next.delete(docNo);
-      else next.add(docNo);
+      if (next.has(no)) {
+        next.delete(no);
+      } else {
+        next.add(no);
+      }
       return next;
     });
-  }
+  };
 
-  // Seleziona/deseleziona tutte le righe visibili
-  function toggleAll() {
-    const total = visible.length;
-    const selCount = visible.filter(r => selected.has(r.no)).length;
-    const selectAll = selCount < total;
-    setSelected(prev => {
-      const next = new Set(prev);
-      if (selectAll) visible.forEach(r => next.add(r.no));
-      else visible.forEach(r => next.delete(r.no));
-      return next;
-    });
-  }
+  // Handlers dos botões
+  const handleAnnulla = () => {
+    nav("/home");
+  };
 
-  // Helpers UI
-  function pillForStatus(st?: string) {
-    const s = (st || "").toLowerCase();
-    const cls = s === "released" ? "bc-pill bc-pill--released" : "bc-pill bc-pill--open";
-    const label = st || "Open";
-    return <span className={cls}>{label}</span>;
-  }
+  const handleProssimo = () => {
+    if (selectedIds.size === 0) {
+      alert("Seleziona almeno una spedizione per continuare");
+      return;
+    }
+    
+    // Navega para próxima tela passando as expedições selecionadas
+    const selected = shipments.filter(s => selectedIds.has(s.no));
+    nav("/spedizioni-scan", { state: { selectedShipments: selected } });
+  };
 
   return (
-    <div className="login-shell login-shell--top">
-      <div className="login-card" style={{ width: "min(720px, 96vw)" }}>
-        <div className="login-card" style={{ width: "min(720px, 96vw)", overflow: "hidden" }}>
+    <div className="home-shell">
+      {/* Header dentro de um card (igual à Home) */}
+      <div className="home-header-card">
+        <header className="bc-header">
+          <img src={logo} alt="Logo" className="bc-logo" />
+          <strong className="bc-title">Dynamics 365 Business Central</strong>
+        </header>
+      </div>
 
-            <header
-              style={{
-                height: 56,
-                background: "#111827",
-                color: "#fff",
-                display: "flex",
-                alignItems: "center",
-                padding: "0 16px",
-                boxShadow: "0 1px 0 rgba(0,0,0,.3)",
-                gap: 10,
-              }}
-            >
-              <img
-                src={logo}
-                alt="Logo aziendale"
-                width={37}
-                height={40}
-                style={{ display: "block", objectFit: "contain", borderRadius: 6 }}
-              />
-              <strong style={{ letterSpacing: 0.2 }}>
-                Dynamics 365 Business Central
-              </strong>
-            </header>
-        </div>
-    
-       {/* Info pequena: Azienda / Operatore */}
-       <div className="home-context">
-         <span>Azienda: <b>{session.azienda}</b></span>
-         <span>Operatore: <b>{session.idOperatore}</b></span>
-       </div>
-
-        {/* Toolbar sopra la grid: Operatore, ricerca, Indietro */}
-        <div className="bc-toolbar bc-toolbar--sticky">
-
-          <input
-            className="bc-input"
-            placeholder="Cerca per Nr. documento…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            style={{ flex: "1 1 260px" }}
-          />
-          <button className="btn-outline" onClick={() => nav(-1)}>← Indietro</button>
+      {/* Container principal (igual à Home) */}
+      <main className="home-main">
+        {/* Info da empresa e usuário */}
+        <div className="home-context">
+          <span>Azienda: <b>{session.azienda}</b></span>
+          <span>Operatore: <b>{session.userName}</b></span>
         </div>
 
-        {loading && <div className="login-panel">Caricamento…</div>}
-        {error && <div className="login-panel" style={{ color: "crimson" }}>{error}</div>}
+        {/* Título da página */}
+        <h1 className="page-title">Spedizioni</h1>
 
-        {!loading && !error && (
-          <div className="bc-grid">
-            <div className="bc-grid-body">
-              <table className="bc-table" role="grid" aria-label="Elenco spedizioni di magazzino">
-                <thead>
-                  <tr>
-                    <th>Nr.</th>
-                    <th className="bc-col-status">Stato</th>
-                    <th>Data registr.</th>
-                    <th>Ubicazione</th>
-                    <th>Doc. esterno</th>
-                    <th className="bc-col-select" style={{ width: 64 }}>
-                      <input
-                        ref={masterRef}
-                        type="checkbox"
-                        className="bc-check"
-                        aria-label="Seleziona tutte le righe visibili"
-                        onChange={toggleAll}
-                      />
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {visible.length === 0 && (
-                    <tr>
-                      <td colSpan={6} style={{ padding: 16, color: "#6b7280" }}>
-                        Nessuna spedizione trovata con i filtri correnti.
-                      </td>
-                    </tr>
-                  )}
+        {loading && (
+          <div className="loading-message">
+            <div className="spinner" />
+            <p>Caricamento in corso...</p>
+          </div>
+        )}
 
-                {visible.map((r) => {
-                  const isSel = selected.has(r.no);
+        {error && (
+          <div className="error-message">
+            <p>❌ {error}</p>
+            <button onClick={() => nav("/home")} className="btn-outline">
+              Torna al menu
+            </button>
+          </div>
+        )}
+
+        {!loading && !error && shipments.length === 0 && (
+          <div className="empty-message">
+            <p>Nessuna spedizione pendente trovata</p>
+          </div>
+        )}
+
+        {!loading && !error && shipments.length > 0 && (
+          <>
+            {/* Tabela de expedições */}
+            <table className="receipts-table">
+              <thead>
+                <tr>
+                  <th style={{ width: '30%', textAlign: 'center' }}>Nr.</th>
+                  <th style={{ width: '60%', textAlign: 'center' }}>Warehouse</th>
+                  <th style={{ width: '10%', textAlign: "center" }}></th>
+                </tr>
+              </thead>
+              <tbody>
+                {shipments.map((shipment) => {
+                  const isSelected = selectedIds.has(shipment.no);
                   return (
                     <tr
-                      key={r.no}
-                      className={isSel ? "bc-row--selected" : undefined}
-                      onClick={() => toggleRow(r.no)}       // clic sulla riga seleziona/deseleziona
+                      key={shipment.no}
+                      className={isSelected ? "row-selected" : ""}
+                      onClick={() => toggleSelect(shipment.no)}
                       style={{ cursor: "pointer" }}
-                      aria-selected={isSel}
                     >
-                      <td>
-                        <a className="bc-doclink" title={`Apri ${r.no}`}>
-                          {r.no}
-                        </a>
-                      </td>
-                      <td className="bc-col-status">{pillForStatus(r.status)}</td>
-                      <td>{r.postingDate || r.documentDate || "—"}</td>
-                      <td>{r.location || "—"}</td>
-                      <td>{r.externalDocNo || "—"}</td>
-                      <td className="bc-col-select" onClick={(e) => e.stopPropagation()}>
+                      <td style={{ width: '30%' }}>{shipment.no}</td>
+                      <td style={{ width: '60%' }}>Spedizione {shipment.location}</td>
+                      <td style={{ width: '10%', textAlign: "center" }}>
                         <input
                           type="checkbox"
-                          className="bc-check"
-                          aria-label={`Seleziona ${r.no}`}
-                          checked={isSel}
-                          onChange={() => toggleRow(r.no)}
+                          checked={isSelected}
+                          onChange={() => toggleSelect(shipment.no)}
+                          onClick={(e) => e.stopPropagation()}
+                          className="receipt-checkbox"
                         />
                       </td>
                     </tr>
@@ -202,35 +151,32 @@ export default function SpedizioniList() {
                 })}
               </tbody>
             </table>
-           </div>
-          </div>
+
+            <div className="home-footer" style={{ justifyContent: 'space-between' }}>
+              <button
+                onClick={handleAnnulla}
+                className="btn-outline"
+                style={{ minWidth: '120px' }}
+              >
+                Annulla
+              </button>
+              <button
+                onClick={handleProssimo}
+                className="btn-outline"
+                disabled={selectedIds.size === 0}
+                style={{
+                  minWidth: '120px',
+                  background: selectedIds.size === 0 ? '#93c5c6' : '#0f8a8a',
+                  color: '#fff',
+                  borderColor: selectedIds.size === 0 ? '#93c5c6' : '#0f8a8a'
+                }}
+              >
+                Prossimo
+              </button>
+            </div>
+          </>
         )}
-
-        {/* Footer opzionale: conteggio selezionati (utile per passare alla prossima schermata/scansione) */}
-        <div className="login-panel" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 13, color: "#4b5563" }}>
-            Selezionati: <b>{[...selected].length}</b>
-          </div>
-          {/* Placeholder: azione prossima schermata (scanner) */}
-            <button
-              className="btn-tile"
-              style={{ height: 40, borderRadius: 8, padding: "0 14px", fontSize: 16 }}
-              disabled={[...selected].length === 0}
-              onClick={() =>
-                nav("/spedizioni/scan", {
-                  state: {
-                    selectedNos: [...selected],          // Array com os Nrs selecionados
-                    azienda: session.azienda,
-                    idOperatore: session.idOperatore,
-                  },
-                })
-              }
-            >
-              Continua
-            </button>
-
-        </div>
-      </div>
+      </main>
     </div>
   );
 }
