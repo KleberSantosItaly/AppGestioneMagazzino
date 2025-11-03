@@ -183,6 +183,33 @@ export type Location = {
   location: string;
 };
 
+// Adicionar após UserInfo (aproximadamente linha 180)
+
+export type UserPermission = {
+  option: string;
+  sorting: number;
+};
+
+/**
+ * Obtém as permissões do usuário (grupo de processos permitidos)
+ */
+export async function getUserGroupPermissions(
+  userName: string,
+  company: string
+): Promise<UserPermission[]> {
+  const result = await callSoapMethod(
+    company,
+    "dcuser",
+    "GetUserGroupPermissions",
+    { userName }
+  );
+
+  if (Array.isArray(result)) {
+    return result;
+  }
+  
+  return [];
+}
 /**
  * Obtém as locations (armazéns) permitidas para o usuário
  */
@@ -444,3 +471,4 @@ export async function postShipment(
     no: result.no || shipmentNo,
   };
 }
+

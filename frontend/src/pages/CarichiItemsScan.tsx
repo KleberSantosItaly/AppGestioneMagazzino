@@ -82,13 +82,13 @@ export default function CarichiItemsScan() {
     console.log(`📋 [Scan] Tracking disponível:`, currentLine.tracking);
 
     // Verifica se já foi escaneado
-    if (scannedCodes.some(sc => sc.toUpperCase() === code)) {
+    if (scannedCodes.some(sc => sc.trim().toUpperCase() === code)) {
       console.log(`⚠️ [Scan] Código já escaneado`);
       setErrorMessage(`Codice già scansionato!`);
       setShowErrorModal(true);
       setScanState("error");
       return;
-    }
+  }
 
     // Valida contra o array tracking (case-insensitive e com trim)
     const matchingTrack = currentLine.tracking.find((t: TrackingInfo) => {

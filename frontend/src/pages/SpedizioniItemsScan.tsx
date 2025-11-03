@@ -80,7 +80,7 @@ export default function SpedizioniItemsScan() {
     console.log(`📋 [Scan] Tracking disponível:`, currentLine.tracking);
     console.log(`📋 [Scan] Tracking RAW JSON:`, JSON.stringify(currentLine.tracking, null, 2));
 
-    if (scannedCodes.some(sc => sc.toUpperCase() === code)) {
+    if (scannedCodes.some(sc => sc.trim().toUpperCase() === code)) {
       console.log(`⚠️ [Scan] Código já escaneado`);
       setErrorMessage(`Codice già scansionato!`);
       setShowErrorModal(true);

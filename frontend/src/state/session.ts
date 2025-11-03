@@ -1,40 +1,38 @@
 // src/state/session.ts
-// Gestione della "sessione applicativa" usando sessionStorage.
-
 export type SessionData = {
-  azienda?: string;              // Nome da empresa (ex: "CRONUS IT")
-  userName?: string;             // Username BC (ex: "KLEBER.SANTOS")
-  userEmail?: string;            // Email Microsoft (para referência)
-  allowedLocations?: string[];   // Locations permitidas
+  userName: string;
+  userEmail: string;
+  azienda: string;
+  allowedLocations: string[];
+  permissions: string[]; // ⬅️ NOVA PROPRIEDADE
 };
 
-const KEY = "agm.session";
+export function saveSession(data: SessionData): void {
+  sessionStorage.setItem("session", JSON.stringify(data));
+}
 
-// Legge la sessione dal sessionStorage
 export function loadSession(): SessionData {
-  try {
-    const raw = sessionStorage.getItem(KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
+  const raw = sessionStorage.getItem("session");
+  if (!raw) {
+    return { 
+      userName: "", 
+      userEmail: "",
+      azienda: "",
+      allowedLocations: [],
+      permissions: [] // ⬅️ DEFAULT VAZIO
+    };
   }
+  
+  const parsed = JSON.parse(raw);
+  return {
+    userName: parsed.userName || "",
+    userEmail: parsed.userEmail || "",
+    azienda: parsed.azienda || "",
+    allowedLocations: parsed.allowedLocations || [],
+    permissions: parsed.permissions || [] // ⬅️ DEFAULT VAZIO
+  };
 }
 
-// Salva/aggiorna parte dei dati di sessione
-export function saveSession(partial: Partial<SessionData>) {
-  const current = loadSession();
-  const next = { ...current, ...partial };
-  sessionStorage.setItem(KEY, JSON.stringify(next));
-  return next;
-}
-
-// Cancella completamente la sessione applicativa
-export function clearSession() {
-  sessionStorage.removeItem(KEY);
-}
-
-// Verifica se a sessão está completa
-export function isSessionComplete(): boolean {
-  const s = loadSession();
-  return Boolean(s.azienda && s.userName && s.userEmail);
+export function clearSession(): void {
+  sessionStorage.removeItem("session");
 }

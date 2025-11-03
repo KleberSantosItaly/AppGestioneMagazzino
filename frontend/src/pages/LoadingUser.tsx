@@ -4,9 +4,10 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { msalApp } from "../auth/msal";
-import { getUserNameFromEmail, getAllowedLocations } from "../api/soap";
+import { getUserNameFromEmail, getAllowedLocations, getUserGroupPermissions } from "../api/soap";
 import { saveSession } from "../state/session";
 import logo from "../assets/logo-azienda.png";
+
 
 export default function LoadingUser() {
   const nav = useNavigate();
@@ -14,6 +15,7 @@ export default function LoadingUser() {
   useEffect(() => {
     loadUserData();
   }, []);
+
 
   async function loadUserData() {
     try {
@@ -30,7 +32,7 @@ export default function LoadingUser() {
       }
 
       const account = accounts[0];
-      const email = account.username; // Email Microsoft
+      const email = account.username;
       console.log("✅ [LoadingUser] Email do usuário:", email);
 
       // 2. Buscar informações do usuário no BC
@@ -38,7 +40,6 @@ export default function LoadingUser() {
       const userInfo = await getUserNameFromEmail(email);
       console.log("📦 [LoadingUser] UserInfo recebido:", userInfo);
 
-      // 3. Verificar se usuário foi encontrado
       if (!userInfo.found) {
         console.error("❌ [LoadingUser] Usuário não encontrado no BC");
         nav("/error", { replace: true });
@@ -47,7 +48,7 @@ export default function LoadingUser() {
 
       console.log("✅ [LoadingUser] Usuário encontrado:", userInfo.userName);
 
-      // 4. Buscar locations permitidas
+      // 3. Buscar locations permitidas
       console.log("🔍 [LoadingUser] Chamando getAllowedLocations...");
       const locations = await getAllowedLocations(
         userInfo.userName,
@@ -55,12 +56,21 @@ export default function LoadingUser() {
       );
       console.log("📦 [LoadingUser] Locations recebidas:", locations);
 
+      // 4. Buscar permissões do usuário ⬅️ NOVO
+      console.log("🔍 [LoadingUser] Chamando getUserGroupPermissions...");
+      const permissions = await getUserGroupPermissions(
+        userInfo.userName,
+        userInfo.companyName
+      );
+      console.log("📦 [LoadingUser] Permissões recebidas:", permissions);
+
       // 5. Salvar na sessão
       const sessionData = {
         azienda: userInfo.companyName,
         userName: userInfo.userName,
         userEmail: email,
         allowedLocations: locations.map(l => l.location),
+        permissions: permissions.map(p => p.option) // ⬅️ NOVO: Salva apenas os nomes
       };
       console.log("💾 [LoadingUser] Salvando sessão:", sessionData);
       saveSession(sessionData);
@@ -72,8 +82,6 @@ export default function LoadingUser() {
     } catch (error: any) {
       console.error("❌ [LoadingUser] ERRO:", error);
       console.error("Stack trace:", error.stack);
-      
-      // Em caso de erro, redireciona para tela de erro
       nav("/error", { replace: true });
     }
   }

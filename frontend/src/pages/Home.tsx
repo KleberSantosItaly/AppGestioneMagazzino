@@ -8,13 +8,49 @@ export default function Home() {
   const nav = useNavigate();
   const session = useMemo(() => loadSession(), []);
 
+  // Helper para verificar se usuário tem permissão
+  const hasPermission = (option: string) => {
+    return session.permissions.includes(option);
+  };
+
+  // Configuração dos botões com mapeamento de permissões
   const tiles = [
-    { key: "spedizioni", label: "Spedizioni", enabled: true, onClick: () => nav("/spedizioni") },
-    { key: "carichi", label: "Carichi", enabled: true, onClick: () => nav("/carichi") },
-    { key: "ricerca", label: "Ricerca documento", enabled: false },
-    { key: "scanner", label: "Scanner libero", enabled: false },
-    { key: "config", label: "Configurazioni", enabled: false },
-    { key: "sync", label: "Sincronizzazione", enabled: false },
+    { 
+      key: "carichi", 
+      label: "Carichi", 
+      permission: "Receive",
+      onClick: () => nav("/carichi") 
+    },
+    { 
+      key: "spedizioni", 
+      label: "Spedizioni", 
+      permission: "Pick",
+      onClick: () => nav("/spedizioni") 
+    },
+    { 
+      key: "putaway", 
+      label: "Put-Away", 
+      permission: "PutAway",
+      onClick: () => {} // Futuro
+    },
+    { 
+      key: "move", 
+      label: "Movimentazione", 
+      permission: "Move",
+      onClick: () => {} // Futuro
+    },
+    { 
+      key: "count", 
+      label: "Conteggio", 
+      permission: "Count",
+      onClick: () => {} // Futuro
+    },
+    { 
+      key: "itemlookup", 
+      label: "Ricerca articolo", 
+      permission: "ItemLookup",
+      onClick: () => {} // Futuro
+    },
   ];
 
   const handleLogout = async () => {
@@ -64,16 +100,23 @@ export default function Home() {
         <h1 className="home-title">Menu</h1>
 
         <div className="home-tiles">
-          {tiles.map(t => (
-            <button
-              key={t.key}
-              className="btn-tile"
-              disabled={!t.enabled}
-              onClick={t.enabled ? t.onClick : undefined}
-            >
-              {t.label}
-            </button>
-          ))}
+          {tiles.map(t => {
+            const enabled = hasPermission(t.permission);
+            return (
+              <button
+                key={t.key}
+                className="btn-tile"
+                disabled={!enabled}
+                onClick={enabled ? t.onClick : undefined}
+                style={{
+                  opacity: enabled ? 1 : 0.5,
+                  cursor: enabled ? 'pointer' : 'not-allowed'
+                }}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="home-footer">

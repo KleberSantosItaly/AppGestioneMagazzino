@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { isSignedIn, msalApp, handleAuthRedirect } from "../auth/msal";
-import { isSessionComplete } from "../state/session";
 
 export default function Gate() {
   const [isLoading, setIsLoading] = useState(true);
@@ -55,4 +54,48 @@ export default function Gate() {
   if (!aadOk) return <Navigate to="/signin" replace />;
   if (!sessionOk) return <Navigate to="/loading-user" replace />;
   return <Navigate to="/home" replace />;
+}
+
+export type SessionData = {
+  userName: string;
+  email: string;
+  azienda: string;
+  allowedLocations: string[];
+  permissions: string[];
+};
+
+export function saveSession(data: SessionData): void {
+  sessionStorage.setItem("session", JSON.stringify(data));
+}
+
+export function loadSession(): SessionData {
+  const raw = sessionStorage.getItem("session");
+  if (!raw) {
+    return { 
+      userName: "", 
+      email: "",
+      azienda: "",
+      allowedLocations: [],
+      permissions: []
+    };
+  }
+  
+  const parsed = JSON.parse(raw);
+  return {
+    userName: parsed.userName || "",
+    email: parsed.email || "",
+    azienda: parsed.azienda || "",
+    allowedLocations: parsed.allowedLocations || [],
+    permissions: parsed.permissions || []
+  };
+}
+
+export function clearSession(): void {
+  sessionStorage.removeItem("session");
+}
+
+// ⬅️ ADICIONAR ESTA FUNÇÃO
+export function isSessionComplete(): boolean {
+  const session = loadSession();
+  return !!(session.userName && session.email && session.azienda);
 }
